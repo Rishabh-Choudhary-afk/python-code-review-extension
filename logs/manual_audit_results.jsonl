@@ -1,0 +1,100 @@
+{"index": 0, "category": "clean", "verdict": "p", "note": ""}
+{"index": 1, "category": "bug", "verdict": "p", "note": ""}
+{"index": 2, "category": "bug", "verdict": "p", "note": ""}
+{"index": 3, "category": "clean", "verdict": "s", "note": "skipped"}
+{"index": 4, "category": "clean", "verdict": "p", "note": ""}
+{"index": 5, "category": "clean", "verdict": "s", "note": "skipped"}
+{"index": 6, "category": "ruff", "verdict": "p", "note": ""}
+{"index": 7, "category": "bug", "verdict": "f", "note": "Finding 2 is factually incorrect. The code unpacks exactly the right dimensions for a 3D tensor (batch x seq x label_size): size(0) \u2192 batch, size(1) \u2192 seq. The teacher misread it as a bug when it's correct code."}
+{"index": 8, "category": "ruff", "verdict": "p", "note": ""}
+{"index": 9, "category": "clean", "verdict": "p", "note": ""}
+{"index": 10, "category": "bug", "verdict": "f", "note": "the message is internally contradictory. It says \"creates an invalid tuple with only 9 elements\" but time.mktime() expects exactly a 9-tuple. So data[:8] + (-1,) = 8 elements + 1 element = 9 elements total, which is exactly correct. The teacher got confused and flagged valid, correct code as a bug. The message even correctly states the requirement (9-tuple) and then wrongly calls a 9-element tuple invalid."}
+{"index": 11, "category": "ruff", "verdict": "f", "note": "No specific Ruff rule code cited, confidence is 0.9 instead of 1.0. Doesn't meet the standard for a [RUFF] labeled example."}
+{"index": 12, "category": "bug", "verdict": "s", "note": "skipped"}
+{"index": 13, "category": "bug", "verdict": "f", "note": "Findings are speculative and flag intentional design as bugs. The code is working as intended; no actual crash is demonstrated."}
+{"index": 14, "category": "bug", "verdict": "f", "note": "Finding is incorrect. skip is a standalone function, not a class method. Missing self is not a bug here."}
+{"index": 15, "category": "clean", "verdict": "p", "note": ""}
+{"index": 16, "category": "clean", "verdict": "p", "note": ""}
+{"index": 17, "category": "bug", "verdict": "p", "note": ""}
+{"index": 18, "category": "bug", "verdict": "f", "note": "The finding is about using == to compare a class object instead of isinstance(). But klass here is set via eval(klass, vars(logging)) \u2014 it's a direct class object, not an instance. Comparing class objects with == is perfectly valid Python and works correctly for exact type matching. The \"subclass\" concern is debatable design preference, not a bug. The \"module reloaded\" scenario is extremely edge case. The suggested fix using __module__ and __name__ checks is actually worse than the original."}
+{"index": 19, "category": "bug", "verdict": "f", "note": "Finding 1 incorrectly blames the class definition for a ) that belongs to preceding code not shown in the snippet."}
+{"index": 20, "category": "bug", "verdict": "f", "note": "Finding is incorrect. np.atleast_1d(y) on line 3 already ensures y is a numpy array before line 6 is reached."}
+{"index": 21, "category": "bug", "verdict": "p", "note": ""}
+{"index": 22, "category": "clean", "verdict": "f", "note": "This is an obvious bug \u2014 class body code referencing undefined variables. Not a subtle issue."}
+{"index": 23, "category": "bug", "verdict": "f", "note": "Finding is speculative. The argument order is intentional Django template filter behavior, not a bug."}
+{"index": 24, "category": "clean", "verdict": "f", "note": "self.__p.communicate() is called multiple times \u2014 lines 3, 5, 6, and 8. communicate() reads all output and waits for the process to finish. Calling it more than once on the same process will return empty bytes on subsequent calls (the pipe is already exhausted). This is a real, obvious bug \u2014 the teacher should have flagged it."}
+{"index": 25, "category": "clean", "verdict": "p", "note": ""}
+{"index": 26, "category": "ruff", "verdict": "p", "note": ""}
+{"index": 27, "category": "clean", "verdict": "p", "note": ""}
+{"index": 28, "category": "bug", "verdict": "f", "note": "The finding is speculative \u2014 it says \"if it returns fewer or more\" values, but there's no evidence from the code that get_iam_token returns the wrong number of values. The suggested fix doesn't even fix the alleged problem, it just unpacks the same way with an extra variable. This is a hypothetical concern, not an actual bug."}
+{"index": 29, "category": "clean", "verdict": "p", "note": ""}
+{"index": 30, "category": "clean", "verdict": "p", "note": ""}
+{"index": 31, "category": "bug", "verdict": "p", "note": ""}
+{"index": 32, "category": "clean", "verdict": "p", "note": ""}
+{"index": 33, "category": "ruff", "verdict": "p", "note": ""}
+{"index": 34, "category": "clean", "verdict": "f", "note": "This is class body code with self references (lines 2-8) outside any method \u2014 same pattern as Example 23. flag is also undefined. These are real NameErrors."}
+{"index": 35, "category": "clean", "verdict": "p", "note": ""}
+{"index": 36, "category": "clean", "verdict": "p", "note": ""}
+{"index": 37, "category": "bug", "verdict": "p", "note": ""}
+{"index": 38, "category": "bug", "verdict": "f", "note": "Findings are speculative. + on lists is correct standard behavior; no evidence these are custom objects requiring .merge().\ue056\ue03b\ue0c1\ue0fb\ue0f9\ue0ce"}
+{"index": 39, "category": "clean", "verdict": "p", "note": ""}
+{"index": 40, "category": "bug", "verdict": "f", "note": "Finding is incorrect. The while loop condition already guards against frame being None."}
+{"index": 41, "category": "clean", "verdict": "p", "note": ""}
+{"index": 42, "category": "ruff", "verdict": "p", "note": ""}
+{"index": 43, "category": "bug", "verdict": "f", "note": "Finding is incorrect. response is overwritten on line 10 with the actual delete result before being returned."}
+{"index": 44, "category": "ruff", "verdict": "p", "note": ""}
+{"index": 45, "category": "bug", "verdict": "p", "note": ""}
+{"index": 46, "category": "bug", "verdict": "f", "note": "The finding is mislabeled. FB411 (unused local variable) is a lint/style issue, not a bug. Additionally, the function snippet is incomplete, so we cannot verify that counts is never used later."}
+{"index": 47, "category": "clean", "verdict": "p", "note": ""}
+{"index": 48, "category": "clean", "verdict": "p", "note": ""}
+{"index": 49, "category": "clean", "verdict": "p", "note": ""}
+{"index": 50, "category": "bug", "verdict": "p", "note": ""}
+{"index": 51, "category": "bug", "verdict": "f", "note": "The finding assumes getattr(self.values, name) should return a callable and therefore needs (). There is no evidence of that in the snippet. getattr is commonly used to retrieve attributes, properties, arrays, scalars, etc., not necessarily methods. Adding () would change semantics and could raise a TypeError if the attribute is not callable. The suggested fix is speculative and not justified by the code shown."}
+{"index": 52, "category": "bug", "verdict": "f", "note": "The finding is incorrect. If avg_attn_scores were None, the previous line avg_attn_scores = avg_attn_scores[0] would already raise an error before reaching the if. The check is not \"always true because of assignment\"; it's likely guarding against avg_attn_scores[0] itself being None. The teacher is making an unsupported assumption about the value after indexing, so the reported bug is speculative."}
+{"index": 53, "category": "bug", "verdict": "s", "note": "skipped"}
+{"index": 54, "category": "clean", "verdict": "p", "note": ""}
+{"index": 55, "category": "ruff", "verdict": "p", "note": ""}
+{"index": 56, "category": "clean", "verdict": "p", "note": ""}
+{"index": 57, "category": "bug", "verdict": "f", "note": "The finding is speculative. Nothing in the snippet indicates that ax_ind can be out of bounds for new_axes. The loop iterates over typ._AXIS_NAMES, and the function appears specifically designed to map those axis indices into new_axes. Without evidence that the indices and new_axes length can mismatch, this is a hypothetical concern rather than a demonstrated bug. The suggested fix also changes behavior by silently inserting None instead of surfacing an invalid input."}
+{"index": 58, "category": "clean", "verdict": "p", "note": ""}
+{"index": 59, "category": "clean", "verdict": "p", "note": ""}
+{"index": 60, "category": "clean", "verdict": "p", "note": ""}
+{"index": 61, "category": "bug", "verdict": "f", "note": "The finding assumes the parent __init__ depends on positional parameter order, but the call uses keyword arguments (sdk_client=..., conn_id=...). With keyword arguments, order is irrelevant unless the parent explicitly defines conflicting behavior, which is not shown in the snippet. The reported bug is therefore speculative and cannot be verified from the provided code."}
+{"index": 62, "category": "bug", "verdict": "p", "note": ""}
+{"index": 63, "category": "bug", "verdict": "f", "note": "The reported syntax and indentation errors are not justified from the snippet alone. The code is clearly truncated (def train_and_validate(triple_source, and save_checkpoint({ are unfinished), so we cannot conclude that a closing parenthesis, colon, or enclosing indentation is actually missing in the original code. These findings are artifacts of the excerpt being incomplete rather than demonstrated bugs in the code itself."}
+{"index": 64, "category": "bug", "verdict": "s", "note": "skipped"}
+{"index": 65, "category": "bug", "verdict": "p", "note": ""}
+{"index": 66, "category": "bug", "verdict": "f", "note": "The finding misunderstands how hashlib.md5() works. hashlib.md5(...) returns a hash object, and the code later correctly calls path.hexdigest() when constructing cache_key. There is no requirement to call .digest() or .hexdigest() immediately on assignment. The suggested fix would actually break the later path.hexdigest() call by turning path into a string. The reported bug is therefore incorrect."}
+{"index": 67, "category": "bug", "verdict": "p", "note": ""}
+{"index": 68, "category": "bug", "verdict": "s", "note": "skipped"}
+{"index": 69, "category": "clean", "verdict": "p", "note": ""}
+{"index": 70, "category": "bug", "verdict": "f", "note": "Brief note on why it failed:"}
+{"index": 71, "category": "bug", "verdict": "f", "note": "Most of the findings are speculative and assume conditions not supported by the snippet. There is no evidence that v can be None or that to_create/to_update lack the required keys, so reporting potential AttributeError or KeyError as definite bugs is unjustified. The only clearly plausible issue is the use of x instead of v, which may indicate an undefined variable or typo. Since the majority of the reported bugs rely on assumptions rather than demonstrated problems, the expected output should fail."}
+{"index": 72, "category": "bug", "verdict": "f", "note": "The finding is speculative because tuple unpacking into height, conf, timestamp is valid Python and commonly used when the function is expected to return exactly three values. Nothing in the snippet indicates that get_tx_height() can return a different number of elements, so reporting a definite bug is unsupported. The suggested fix ([:3]) also changes semantics by silently truncating extra values rather than surfacing a contract violation. This is a hypothetical robustness concern, not a demonstrated bug."}
+{"index": 73, "category": "ruff", "verdict": "p", "note": ""}
+{"index": 74, "category": "bug", "verdict": "f", "note": "The finding is speculative because check_array(X) is specifically intended to validate and convert the input into an array-like structure, and arrays returned by such utilities are expected to have an .ndim attribute. Nothing in the snippet suggests that check_array can return a scalar or object without .ndim. The proposed fix also changes the API contract by silently treating invalid inputs as 1-dimensional instead of surfacing an error. This is a hypothetical robustness concern, not a demonstrated bug."}
+{"index": 75, "category": "bug", "verdict": "f", "note": "The finding is incorrect because self.get('_session_expiry') and self.get('_session_expiry', None) are functionally equivalent\u2014both return None when the key is missing. Moreover, the code already handles falsy values with if not expiry: expiry = settings.SESSION_COOKIE_AGE before expiry is passed to timedelta, so there is no demonstrated path where timedelta(seconds=expiry) receives None. The reported issue is therefore based on a misunderstanding of the existing logic rather than an actual bug."}
+{"index": 76, "category": "clean", "verdict": "p", "note": ""}
+{"index": 77, "category": "bug", "verdict": "f", "note": "The finding is speculative and violates checklist item 3. The code is internally consistent: if child depends on parent, then storing parent in dependencies[child] and storing child in dependents[parent] is the standard inverse relationship. The message itself admits \"if the intention was to reverse the dependency relationship,\" which is a hypothetical assumption rather than a demonstrated bug. There is no evidence from the snippet that the logic is incorrect, so this should be marked as a fail."}
+{"index": 78, "category": "clean", "verdict": "p", "note": ""}
+{"index": 79, "category": "bug", "verdict": "p", "note": ""}
+{"index": 80, "category": "ruff", "verdict": "p", "note": ""}
+{"index": 81, "category": "ruff", "verdict": "f", "note": "These findings are not valid Ruff-style diagnostics. Ruff/PEP 8 does not require every line inside a class to be indented by exactly 4 spaces from the left margin; indentation is relative to nesting level. In the snippet, the method body is consistently indented relative to def __init__, and the statements inside if connect_only: are consistently indented relative to the if. Without the surrounding file, there's no evidence that the indentation is syntactically invalid or violates a specific Ruff rule. The findings are therefore based on counting absolute spaces in an isolated snippet rather than demonstrating an actual style violation."}
+{"index": 82, "category": "clean", "verdict": "p", "note": ""}
+{"index": 83, "category": "bug", "verdict": "f", "note": "The finding is speculative and violates checklist item 3. Nothing in the snippet shows that schema is a plain CREATE TABLE statement or that recreating an existing table is unintended. get_sqlite_schema(frame, name) could already generate IF NOT EXISTS or other logic. The reported bug depends on assumptions about code not shown, so it is not a demonstrated issue in the provided snippet."}
+{"index": 84, "category": "bug", "verdict": "f", "note": "Both findings are speculative. The snippet is not shown inside a class, so claiming fit is missing self is unsupported. Likewise, ucvar may be a valid global, imported symbol, or previously defined variable outside the snippet. The reported issues depend on missing context rather than errors demonstrated by the provided code, violating checklist item 3."}
+{"index": 85, "category": "bug", "verdict": "f", "note": "The findings assume the indentation is invalid based on the isolated snippet, but Python allows executable statements inside a class body, and the snippet may be truncated from a larger block or method. There is no definitive evidence that these lines would raise an IndentationError; the reported issues depend on missing context rather than a demonstrated syntax error. The findings are therefore speculative and violate checklist item 3."}
+{"index": 86, "category": "ruff", "verdict": "s", "note": "skipped"}
+{"index": 87, "category": "bug", "verdict": "f", "note": "Both findings are speculative and depend on context that is not present in the snippet. Python allows with statements at module scope and even in class bodies, so claiming it is invalid syntax because it is \"inside a class definition\" is incorrect. The indentation finding also cannot be verified from the truncated snippet since the surrounding block structure is unknown. The reported issues are therefore not demonstrated by the provided code and violate checklist item 3."}
+{"index": 88, "category": "bug", "verdict": "p", "note": ""}
+{"index": 89, "category": "clean", "verdict": "p", "note": ""}
+{"index": 90, "category": "clean", "verdict": "p", "note": ""}
+{"index": 91, "category": "bug", "verdict": "p", "note": ""}
+{"index": 92, "category": "clean", "verdict": "p", "note": ""}
+{"index": 93, "category": "ruff", "verdict": "f", "note": "The findings assume these methods must be instance methods, but there is no evidence of that from the snippet. Methods inside a class can legitimately omit self if they are intended to be static methods, utility functions, or later decorated with @staticmethod. The message claims a definite runtime error (\"will cause a TypeError\") without demonstrating that the methods are ever called as instance methods. This is speculative and violates checklist item 3 (must explain a demonstrated issue, not a hypothetical one). Additionally, this is labeled [RUFF], but the finding is not a standard Ruff rule with confidence 1.0."}
+{"index": 94, "category": "ruff", "verdict": "f", "note": "Finding 1 is speculative because the snippet is clearly truncated and does not show the full docstring context; there is no demonstrated Ruff rule violation. Finding 2 may be reasonable (isinstance(Chat, friend_or_mp) looks suspicious), but it still assumes the intended argument order without full context. Since this is labeled [RUFF], the findings should correspond to actual Ruff rules with confidence 1.0, not inferred logic or formatting issues. The output therefore violates checklist items 3 and 7."}
+{"index": 95, "category": "bug", "verdict": "f", "note": "All three findings are speculative. find(...) is a top-level function, not a class method, so claiming it is missing self is unsupported. Likewise, success and successful_examples may be defined in the omitted surrounding scope (closure, outer function, or global scope), and the snippet provides no evidence that they are undefined. The messages assert definite errors without demonstrating them from the provided code, violating checklist item 3. Therefore this example should be marked as a fail."}
+{"index": 96, "category": "bug", "verdict": "f", "note": "The findings are based on indentation assumptions from an isolated snippet. We cannot determine that the except block is incorrectly indented without seeing the corresponding try block and surrounding context. The messages claim a definite IndentationError, but that is not demonstrated by the provided code. Additionally, Finding 2's suggested fix changes the string from \"raise\" to \"raises\", which is unrelated to the reported indentation issue and therefore is not a plausible correction for the exact line. This violates checklist items 3 and 5, so it should be marked as a fail."}
+{"index": 97, "category": "clean", "verdict": "p", "note": ""}
+{"index": 98, "category": "ruff", "verdict": "p", "note": ""}
+{"index": 99, "category": "bug", "verdict": "f", "note": "The finding assumes the function definition is missing a colon, but the snippet is clearly truncated and shows an unfinished parameter list. In Python, function signatures can legally span multiple lines, with the closing parenthesis and colon appearing later. Since the provided code does not show the end of the function header, there is insufficient evidence to conclude a syntax error exists, making the finding speculative and a violation of checklist item 3."}

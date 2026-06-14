@@ -1,0 +1,700 @@
+{
+  "fine_tuned": [
+    {
+      "index": 1,
+      "ground_truth": "clean",
+      "raw_output": "[]",
+      "findings": [],
+      "parse_err": null
+    },
+    {
+      "index": 2,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"                LOGGER.info(\\\"Settings '{}' as the default ('{}')\\\".format(setting, getattr(settings, setting)))\", \"severity\": \"bug\", \"message\": \"The log message incorrectly states that the setting is 'as the default', implying a false equivalence instead of being 'set to' the default value.\", \"suggested_fix\": \"                LOGGER.info(\\\"Settings '{}' is set to default ('{}')\\\".format(setting, getattr(settings, setting)))\", \"confidence\": 0.9}]",
+      "findings": [
+        {
+          "line_quote": "                LOGGER.info(\"Settings '{}' as the default ('{}')\".format(setting, getattr(settings, setting)))",
+          "severity": "bug",
+          "message": "The log message incorrectly states that the setting is 'as the default', implying a false equivalence instead of being 'set to' the default value.",
+          "suggested_fix": "                LOGGER.info(\"Settings '{}' is set to default ('{}')\".format(setting, getattr(settings, setting)))",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 3,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"        return apps.get_app(app_label, emptyOK)\", \"severity\": \"bug\", \"message\": \"The original line incorrectly passed emptyOK to get_app, which does not accept it, causing a runtime error.\", \"suggested_fix\": \"        return apps.get_app(app_label)\", \"confidence\": 0.9}]",
+      "findings": [
+        {
+          "line_quote": "        return apps.get_app(app_label, emptyOK)",
+          "severity": "bug",
+          "message": "The original line incorrectly passed emptyOK to get_app, which does not accept it, causing a runtime error.",
+          "suggested_fix": "        return apps.get_app(app_label)",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 4,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"def get_globals_in_pkl(file) -> set[str]:\", \"severity\": \"smell\", \"message\": \"C901: `get_globals_in_pkl` is too complex (11 > 10)\", \"suggested_fix\": \"# Refactor to reduce complexity\", \"confidence\": 1.0}]",
+      "findings": [
+        {
+          "line_quote": "def get_globals_in_pkl(file) -> set[str]:",
+          "severity": "smell",
+          "message": "C901: `get_globals_in_pkl` is too complex (11 > 10)",
+          "suggested_fix": "# Refactor to reduce complexity",
+          "confidence": 1.0
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 5,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"\t\t\tif start is not None and end is not None:\", \"severity\": \"smell\", \"message\": \"SIM102: Use a single `if` statement instead of nested `if` statements\", \"suggested_fix\": \"# Fix: Use a single `if` statement instead of nested `if` statements\", \"confidence\": 1.0}]",
+      "findings": null,
+      "parse_err": "Invalid control character at: line 1 column 18 (char 17)"
+    },
+    {
+      "index": 6,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"    assert not kwargs, \\\"The only keyword arguments are cache and key_prefix\\\"\", \"severity\": \"style\", \"message\": \"UP032: Use f-string instead of `format` call\", \"suggested_fix\": \"# Use f-string: assert not kwargs, \\\"The only keyword arguments are cache and key_prefix\\\"\", \"confidence\": 1.0}]",
+      "findings": [
+        {
+          "line_quote": "    assert not kwargs, \"The only keyword arguments are cache and key_prefix\"",
+          "severity": "style",
+          "message": "UP032: Use f-string instead of `format` call",
+          "suggested_fix": "# Use f-string: assert not kwargs, \"The only keyword arguments are cache and key_prefix\"",
+          "confidence": 1.0
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 7,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"    host = settings.DATABASES['default'].get('host', 'localhost')\", \"severity\": \"bug\", \"message\": \"The original line used 'localhost' as the default database host, which could cause incorrect HA determination if the database is configured with a different default.\", \"suggested_fix\": \"    host = settings.DATABASES['default'].get('host', None)\", \"confidence\": 0.9}]",
+      "findings": [
+        {
+          "line_quote": "    host = settings.DATABASES['default'].get('host', 'localhost')",
+          "severity": "bug",
+          "message": "The original line used 'localhost' as the default database host, which could cause incorrect HA determination if the database is configured with a different default.",
+          "suggested_fix": "    host = settings.DATABASES['default'].get('host', None)",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 8,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"    return date.strftime('%-d %B %Y')\", \"severity\": \"bug\", \"message\": \"The original line used %-d which is invalid in some locales and may not format the day correctly.\", \"suggested_fix\": \"    return date.strftime('%d %B %Y')\", \"confidence\": 0.9}]",
+      "findings": [
+        {
+          "line_quote": "    return date.strftime('%-d %B %Y')",
+          "severity": "bug",
+          "message": "The original line used %-d which is invalid in some locales and may not format the day correctly.",
+          "suggested_fix": "    return date.strftime('%d %B %Y')",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 9,
+      "ground_truth": "clean",
+      "raw_output": "[]",
+      "findings": [],
+      "parse_err": null
+    },
+    {
+      "index": 10,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"        years = range(min_max[\\\"message_time__max\\\"].year,\", \"severity\": \"bug\", \"message\": \"The original line used the wrong key 'message_time__max' which does not exist in the aggregation result, causing a KeyError.\", \"suggested_fix\": \"        years = range(min_max[\\\"message_time__min\\\"].year,\", \"confidence\": 0.9}, {\"line_quote\": \"                      min_max[\\\"message_time__min\\\"].year - 1, -1)\", \"severity\": \"bug\", \"message\": \"The range start and stop values were incorrectly ordered, leading to an empty or invalid year range.\", \"suggested_fix\": \"                      min_max[\\\"message_time__max\\\"].year - 1, -1)\", \"confidence\": 0.9}]",
+      "findings": [
+        {
+          "line_quote": "        years = range(min_max[\"message_time__max\"].year,",
+          "severity": "bug",
+          "message": "The original line used the wrong key 'message_time__max' which does not exist in the aggregation result, causing a KeyError.",
+          "suggested_fix": "        years = range(min_max[\"message_time__min\"].year,",
+          "confidence": 0.9
+        },
+        {
+          "line_quote": "                      min_max[\"message_time__min\"].year - 1, -1)",
+          "severity": "bug",
+          "message": "The range start and stop values were incorrectly ordered, leading to an empty or invalid year range.",
+          "suggested_fix": "                      min_max[\"message_time__max\"].year - 1, -1)",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 11,
+      "ground_truth": "clean",
+      "raw_output": "[]",
+      "findings": [],
+      "parse_err": null
+    },
+    {
+      "index": 12,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"            msg = \\\"No supported WebSocket library detected. Please use \\\"\\\"pip install 'uvicorn[standard]'\\\"\\\", or install 'websockets' or 'wsproto' manually.\\\"  # noqa: E501\", \"severity\": \"nit\", \"message\": \"RUF100: Unused `noqa` directive (non-enabled: `E501`)\", \"suggested_fix\": \"# Fix: Unused `noqa` directive (non-enabled: `E501`)\", \"confidence\": 1.0}]",
+      "findings": [
+        {
+          "line_quote": "            msg = \"No supported WebSocket library detected. Please use \"\"pip install 'uvicorn[standard]'\"\", or install 'websockets' or 'wsproto' manually.\"  # noqa: E501",
+          "severity": "nit",
+          "message": "RUF100: Unused `noqa` directive (non-enabled: `E501`)",
+          "suggested_fix": "# Fix: Unused `noqa` directive (non-enabled: `E501`)",
+          "confidence": 1.0
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 13,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"    subparser.add_argument(\\\"-f\\\", \\\"--file\\\", help=\\\"YAML projects file\\\", default='projects.yaml')\", \"severity\": \"bug\", \"message\": \"The default file path 'projects.yaml' was incorrect and caused wrong file operations.\", \"suggested_fix\": \"    subparser.add_argument(\\\"-f\\\", \\\"--file\\\", help=\\\"YAML projects file\\\", default='data/projects.yaml')\", \"confidence\": 0.9}]",
+      "findings": [
+        {
+          "line_quote": "    subparser.add_argument(\"-f\", \"--file\", help=\"YAML projects file\", default='projects.yaml')",
+          "severity": "bug",
+          "message": "The default file path 'projects.yaml' was incorrect and caused wrong file operations.",
+          "suggested_fix": "    subparser.add_argument(\"-f\", \"--file\", help=\"YAML projects file\", default='data/projects.yaml')",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 14,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"    return Net4Both(params, net, lambda t1: F.softmax(t1, dim=1))\", \"severity\": \"bug\", \"message\": \"The original line applied softmax to the wrong tensor dimension, causing incorrect probability distributions.\", \"suggested_fix\": \"    return Net4Both(params, net, lambda t1: F.softmax(t1[0], dim=1))\", \"confidence\": 0.9}]",
+      "findings": [
+        {
+          "line_quote": "    return Net4Both(params, net, lambda t1: F.softmax(t1, dim=1))",
+          "severity": "bug",
+          "message": "The original line applied softmax to the wrong tensor dimension, causing incorrect probability distributions.",
+          "suggested_fix": "    return Net4Both(params, net, lambda t1: F.softmax(t1[0], dim=1))",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 15,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"        raise HTTPNotFound(detail=_('No %s matches the given query.') % model.__name__)\", \"severity\": \"bug\", \"message\": \"The original line used % operator incorrectly, causing a syntax error due to missing parentheses around the format string.\", \"suggested_fix\": \"        raise HTTPNotFound(detail=_('No %s matches the given query.' % model.__name__))\", \"confidence\": 0.9}]",
+      "findings": [
+        {
+          "line_quote": "        raise HTTPNotFound(detail=_('No %s matches the given query.') % model.__name__)",
+          "severity": "bug",
+          "message": "The original line used % operator incorrectly, causing a syntax error due to missing parentheses around the format string.",
+          "suggested_fix": "        raise HTTPNotFound(detail=_('No %s matches the given query.' % model.__name__))",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 16,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"\t\tmultiuse_obj: Optional[MultiuseInvite] = None\", \"severity\": \"bug\", \"message\": \"F841: Local variable `multiuse_obj` is assigned to but never used\", \"suggested_fix\": \"# Fix: Local variable `multiuse_obj` is assigned to but never used\", \"confidence\": 1.0}]",
+      "findings": null,
+      "parse_err": "Invalid control character at: line 1 column 18 (char 17)"
+    },
+    {
+      "index": 17,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"        from django.db.models import get_app, get_apps\", \"severity\": \"bug\", \"message\": \"F401: `django.db.models.get_app` imported but unused\", \"suggested_fix\": \"# Remove unused import: from django.db.models import get_app, get_apps\", \"confidence\": 1.0}]",
+      "findings": [
+        {
+          "line_quote": "        from django.db.models import get_app, get_apps",
+          "severity": "bug",
+          "message": "F401: `django.db.models.get_app` imported but unused",
+          "suggested_fix": "# Remove unused import: from django.db.models import get_app, get_apps",
+          "confidence": 1.0
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 18,
+      "ground_truth": "clean",
+      "raw_output": "[]",
+      "findings": [],
+      "parse_err": null
+    },
+    {
+      "index": 19,
+      "ground_truth": "clean",
+      "raw_output": "[]",
+      "findings": [],
+      "parse_err": null
+    },
+    {
+      "index": 20,
+      "ground_truth": "bug",
+      "raw_output": "[{\"line_quote\": \"    app.config['WTF_CSRF_ENABLED'] = False\", \"severity\": \"bug\", \"message\": \"Disabling CSRF protection introduces security vulnerabilities in form handling.\", \"suggested_fix\": \"    #app.config['WTF_CSRF_ENABLED'] = False\", \"confidence\": 0.9}]",
+      "findings": [
+        {
+          "line_quote": "    app.config['WTF_CSRF_ENABLED'] = False",
+          "severity": "bug",
+          "message": "Disabling CSRF protection introduces security vulnerabilities in form handling.",
+          "suggested_fix": "    #app.config['WTF_CSRF_ENABLED'] = False",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    }
+  ],
+  "baseline": [
+    {
+      "index": 1,
+      "ground_truth": "clean",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    if 'PG_PORT' in os.environ:\",\n    \"severity\": \"style\",\n    \"message\": \"The variable name 'PG_PORT' may be misleading, as it refers to a port, but the value is expected to be a URL (e.g., 'tcp://...') rather than just a port number.\",\n    \"suggested_fix\": \"    if 'PG_PORT' in os.environ:\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"    if 'REDIS_PORT' in os.environ:\",\n    \"severity\": \"style\",\n    \"message\": \"Similar to 'PG_PORT', the variable name 'REDIS_PORT' may be misleading, as it likely refers to a URL (e.g., 'tcp://...') rather than just a port number.\",\n    \"suggested_fix\": \"    if 'REDIS_PORT' in os.environ:\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"        host, port = pg_url.netloc.split(':')\",\n    \"severity\": \"bug\",\n    \"message\": \"This line assumes that the netloc will always contain a colon, but if the netloc is empty or malformed, this will raise a ValueError.\",\n    \"suggested_fix\": \"        parts = pg_url.netloc.split(':')\\n        if len(parts) < 2:\\n            raise ValueError('Invalid netloc format in PG_PORT')\\n        host, port = parts[0], parts[1]\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"        host, port = redis_url.netloc.split(':')\",\n    \"severity\": \"bug\",\n    \"message\": \"Same issue as with PG_PORT: this line assumes that the netloc will always contain a colon, but if it's malformed, this will raise a ValueError.\",\n    \"suggested_fix\": \"        parts = redis_url.netloc.split(':')\\n        if len(parts) < 2:\\n            raise ValueError('Invalid netloc format in REDIS_PORT')\\n        host, port = parts[0], parts[1]\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"        uri = 'postgres://{user}:{password}@{host}:{port}/{database}'.format(\",\n    \"severity\": \"style\",\n    \"message\": \"The format string is long and could be split into",
+      "findings": null,
+      "parse_err": "Unterminated string starting at: line 33 column 16 (char 1796)"
+    },
+    {
+      "index": 2,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"        for setting in dir(app_settings):\",\n    \"severity\": \"smell\",\n    \"message\": \"Iterating over `dir(app_settings)` may include private or special attributes (like `__dict__`, `__module__`, etc.) which are not intended to be used as settings. This could lead to unintended behavior.\",\n    \"suggested_fix\": \"        for setting in dir(app_settings):\\n            if not setting.startswith('__'):\\n                if setting in DEFAULT_SETTINGS:\",\n    \"confidence\": 0.85\n  },\n  {\n    \"line_quote\": \"                LOGGER.info(\\\"Settings '{}' as the default ('{}')\\\".format(setting, getattr(settings, setting)))\",\n    \"severity\": \"style\",\n    \"message\": \"The string formatting uses `format()` which is less readable and less Pythonic than f-strings in modern Python versions.\",\n    \"suggested_fix\": \"                LOGGER.info(f\\\"Settings '{setting}' as the default ('{getattr(settings, setting)}')\\\")\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"    except ImportError:\",\n    \"severity\": \"style\",\n    \"message\": \"The `ImportError` exception is not explicitly defined, but it's acceptable in this context. However, it's good practice to document or handle it more explicitly if it's a critical part of the logic.\",\n    \"suggested_fix\": \"    except ImportError as e:\\n        logging.exception(\\\"Failed to import settings: %s\\\", e)\",\n    \"confidence\": 0.75\n  },\n  {\n    \"line_quote\": \"    from . import settings as app_settings\",\n    \"severity\": \"nit\",\n    \"message\": \"Relative imports should be used with care, especially in non-module contexts. Ensure that this function is being used in a context where the relative import is valid.\",\n    \"suggested_fix\": \"    from . import settings as app_settings  # Ensure this is used in a module context where relative imports are valid\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"        if setting in DEFAULT_SETTINGS:\",\n    \"severity\": \"bug\",\n    \"message\": \"The variable `DEFAULT_SETTINGS` is referenced but not defined in the provided code. This will raise a `NameError` if `DEFAULT_SETTINGS` is not defined elsewhere.\",\n    \"suggested_fix\": \"        if setting in DEFAULT_SETTINGS:  #",
+      "findings": null,
+      "parse_err": "Unterminated string starting at: line 34 column 22 (char 2131)"
+    },
+    {
+      "index": 3,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    if apps:\",\n    \"severity\": \"bug\",\n    \"message\": \"The 'apps' object is not a boolean and cannot be evaluated in a conditional. This will raise a TypeError in Python.\",\n    \"suggested_fix\": \"    if hasattr(apps, 'get_app'):\",\n    \"confidence\": 0.95\n  },\n  {\n    \"line_quote\": \"    if apps:\",\n    \"severity\": \"style\",\n    \"message\": \"The use of 'apps' as a boolean is not idiomatic or clear. It is better to explicitly check for the presence of a method or attribute.\",\n    \"suggested_fix\": \"    if hasattr(apps, 'get_app'):\",\n    \"confidence\": 0.85\n  },\n  {\n    \"line_quote\": \"        return apps.get_app(app_label)\",\n    \"severity\": \"style\",\n    \"message\": \"The 'emptyOK' argument is not used in this branch, but the comment says it is ignored for Django >= 1.7. This may be misleading to readers.\",\n    \"suggested_fix\": \"        return apps.get_app(app_label)\",\n    \"confidence\": 0.75\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "    if apps:",
+          "severity": "bug",
+          "message": "The 'apps' object is not a boolean and cannot be evaluated in a conditional. This will raise a TypeError in Python.",
+          "suggested_fix": "    if hasattr(apps, 'get_app'):",
+          "confidence": 0.95
+        },
+        {
+          "line_quote": "    if apps:",
+          "severity": "style",
+          "message": "The use of 'apps' as a boolean is not idiomatic or clear. It is better to explicitly check for the presence of a method or attribute.",
+          "suggested_fix": "    if hasattr(apps, 'get_app'):",
+          "confidence": 0.85
+        },
+        {
+          "line_quote": "        return apps.get_app(app_label)",
+          "severity": "style",
+          "message": "The 'emptyOK' argument is not used in this branch, but the comment says it is ignored for Django >= 1.7. This may be misleading to readers.",
+          "suggested_fix": "        return apps.get_app(app_label)",
+          "confidence": 0.75
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 4,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    op_to_bytes_to_read = {\",\n    \"severity\": \"style\",\n    \"message\": \"The dictionary `op_to_bytes_to_read` is not properly formatted with consistent indentation for its key-value pairs. This can reduce readability.\",\n    \"suggested_fix\": \"    op_to_bytes_to_read = {\\n        NEWOBJ[0]: 0,\\n        REDUCE[0]: 0,\\n        BUILD[0]: 0,\\n        APPEND[0]: 0,\\n        APPENDS[0]: 0,\\n        SETITEM[0]: 0,\\n        SETITEMS[0]: 0,\\n        MARK[0]: 0,\\n        TUPLE[0]: 0,\\n        TUPLE1[0]: 0,\\n        TUPLE2[0]: 0,\\n        TUPLE3[0]: 0,\\n        NONE[0]: 0,\\n        NEWFALSE[0]: 0,\\n        NEWTRUE[0]: 0,\\n        EMPTY_TUPLE[0]: 0,\\n        EMPTY_LIST[0]: 0,\\n        EMPTY_DICT[0]: 0,\\n        EMPTY_SET[0]: 0,\\n        BINPERSID[0]: 0,\\n        BININT[0]: 4,\\n        BININT1[0]: 1,\\n        BININT2[0]: 2,\\n        BINFLOAT[0]: 8,\\n        BINGET[0]: 1,\\n        LONG_BINGET[0]: 4,\\n        BINPUT[0]: 1,\\n        LONG_BINPUT[0]: 4,\\n    }\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"        if not isinstance(key, bytes_types):\",\n    \"severity\": \"style\",\n    \"message\": \"The variable `bytes_types` is used but not defined in the current scope. This will raise a `NameError` if not imported or defined elsewhere.\",\n    \"suggested_fix\": \"        if not isinstance(key, bytes):\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"            module, name = _read_global_instruction(readline)\",\n    \"severity\": \"bug\",\n    \"message\": \"The function `_read_global_instruction` is used but not defined in",
+      "findings": null,
+      "parse_err": "Unterminated string starting at: line 19 column 16 (char 1476)"
+    },
+    {
+      "index": 5,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"\t\t\tself.template_does_not_exist = True\",\n    \"severity\": \"style\",\n    \"message\": \"The line is indented with 8 spaces, but PEP8 recommends using 4 spaces for indentation.\",\n    \"suggested_fix\": \"\t\tself.template_does_not_exist = True\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"\t\t\tself.postmortem = self.exc_value.chain or [self.exc_value]\",\n    \"severity\": \"style\",\n    \"message\": \"The line is indented with 8 spaces, but PEP8 recommends using 4 spaces for indentation.\",\n    \"suggested_fix\": \"\t\tself.postmortem = self.exc_value.chain or [self.exc_value]\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"\t\tfor i, frame in enumerate(frames):\",\n    \"severity\": \"style\",\n    \"message\": \"The line is indented with 4 spaces, but the previous line is indented with 4 spaces. This is consistent, but the overall code block may be misaligned with surrounding code.\",\n    \"suggested_fix\": \"\t\tfor i, frame in enumerate(frames):\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"\t\t\tif 'vars' in frame:\",\n    \"severity\": \"style\",\n    \"message\": \"The line is indented with 8 spaces, but PEP8 recommends using 4 spaces for indentation.\",\n    \"suggested_fix\": \"\t\tif 'vars' in frame:\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"\t\t\t\tfor k, v in frame['vars']:\",\n    \"severity\": \"style\",\n    \"message\": \"The line is indented with 12 spaces, but PEP8 recommends using 4 spaces for indentation.\",\n    \"suggested_fix\": \"\t\t\tfor k, v in frame['vars']:\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"\t\t\t\t\tv = pprint(v)\",\n    \"severity\": \"style\",\n    \"message\": \"The line is indented with 16 spaces, but PEP8 recommends using 4 spaces for indentation.\",\n    \"suggested_fix\": \"\t\t\t\tv = pprint(v)\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"\t\t\t\tframe_vars.append",
+      "findings": null,
+      "parse_err": "Invalid control character at: line 3 column 20 (char 25)"
+    },
+    {
+      "index": 6,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    assert not kwargs, \\\"The only keyword arguments are cache and key_prefix\\\"\",\n    \"severity\": \"style\",\n    \"message\": \"The error message is not user-friendly and lacks context. It should be more descriptive for better debugging.\",\n    \"suggested_fix\": \"    assert not kwargs, \\\"Unexpected keyword arguments: {kwargs}\\\".format(kwargs=kwargs)\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"def cache_page(*args, **kwargs):\",\n    \"severity\": \"nit\",\n    \"message\": \"The function name 'cache_page' is not descriptive enough. It should indicate what the function does, such as 'cache_page_content' or 'cache_view'.\",\n    \"suggested_fix\": \"def cache_page_content(*args, **kwargs):\",\n    \"confidence\": 0.7\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "    assert not kwargs, \"The only keyword arguments are cache and key_prefix\"",
+          "severity": "style",
+          "message": "The error message is not user-friendly and lacks context. It should be more descriptive for better debugging.",
+          "suggested_fix": "    assert not kwargs, \"Unexpected keyword arguments: {kwargs}\".format(kwargs=kwargs)",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "def cache_page(*args, **kwargs):",
+          "severity": "nit",
+          "message": "The function name 'cache_page' is not descriptive enough. It should indicate what the function does, such as 'cache_page_content' or 'cache_view'.",
+          "suggested_fix": "def cache_page_content(*args, **kwargs):",
+          "confidence": 0.7
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 7,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    host = settings.DATABASES['default'].get('host', 'localhost')\",\n    \"severity\": \"smell\",\n    \"message\": \"The use of 'localhost' as a default may not be sufficient for all environments. It assumes the database is local, but this may not be accurate in all cases.\",\n    \"suggested_fix\": \"    host = settings.DATABASES['default'].get('host')\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"    if host and host.lower() not in ('127.0.0.1', 'localhost'):\",\n    \"severity\": \"style\",\n    \"message\": \"The use of 'localhost' and '127.0.0.1' is redundant. They are functionally equivalent in most contexts, and using one or the other is sufficient.\",\n    \"suggested_fix\": \"    if host and host.lower() != 'localhost':\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"    if Instance.objects.count() > 1:\",\n    \"severity\": \"nit\",\n    \"message\": \"The use of 'Instance.objects.count()' may be inefficient if the table is large. Consider using 'Instance.objects.exists()' or 'Instance.objects.filter(...).exists()' for better performance.\",\n    \"suggested_fix\": \"    if Instance.objects.filter(is_active=True).exists():\",\n    \"confidence\": 0.7\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "    host = settings.DATABASES['default'].get('host', 'localhost')",
+          "severity": "smell",
+          "message": "The use of 'localhost' as a default may not be sufficient for all environments. It assumes the database is local, but this may not be accurate in all cases.",
+          "suggested_fix": "    host = settings.DATABASES['default'].get('host')",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "    if host and host.lower() not in ('127.0.0.1', 'localhost'):",
+          "severity": "style",
+          "message": "The use of 'localhost' and '127.0.0.1' is redundant. They are functionally equivalent in most contexts, and using one or the other is sufficient.",
+          "suggested_fix": "    if host and host.lower() != 'localhost':",
+          "confidence": 0.9
+        },
+        {
+          "line_quote": "    if Instance.objects.count() > 1:",
+          "severity": "nit",
+          "message": "The use of 'Instance.objects.count()' may be inefficient if the table is large. Consider using 'Instance.objects.exists()' or 'Instance.objects.filter(...).exists()' for better performance.",
+          "suggested_fix": "    if Instance.objects.filter(is_active=True).exists():",
+          "confidence": 0.7
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 8,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"import jinja2\",\n    \"severity\": \"style\",\n    \"message\": \"Imports should be grouped and ordered consistently. It's recommended to group standard library imports, third-party imports, and local application imports separately.\",\n    \"suggested_fix\": \"import jinja2\\n\\nfrom . import markdown as md, plugins\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"from . import markdown as md, plugins\",\n    \"severity\": \"style\",\n    \"message\": \"Multiple imports on the same line can reduce readability. It's better to split them into separate lines for clarity.\",\n    \"suggested_fix\": \"from . import markdown as md\\nfrom . import plugins\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"def locale_date(date):\",\n    \"severity\": \"nit\",\n    \"message\": \"The function name 'locale_date' is not descriptive enough. It might be better to use a more explicit name like 'format_local_date' or 'format_date_in_locale'.\",\n    \"suggested_fix\": \"def format_local_date(date):\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"    return date.strftime('%-d %B %Y')\",\n    \"severity\": \"bug\",\n    \"message\": \"The format string '%-d %B %Y' uses a platform-dependent flag for removing leading zeros. This may not work consistently across all platforms (e.g., Windows vs. Unix). A more portable approach would be to use strptime and strftime with explicit formatting.\",\n    \"suggested_fix\": \"    return date.strftime('%d %B %Y')\",\n    \"confidence\": 0.9\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "import jinja2",
+          "severity": "style",
+          "message": "Imports should be grouped and ordered consistently. It's recommended to group standard library imports, third-party imports, and local application imports separately.",
+          "suggested_fix": "import jinja2\n\nfrom . import markdown as md, plugins",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "from . import markdown as md, plugins",
+          "severity": "style",
+          "message": "Multiple imports on the same line can reduce readability. It's better to split them into separate lines for clarity.",
+          "suggested_fix": "from . import markdown as md\nfrom . import plugins",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "def locale_date(date):",
+          "severity": "nit",
+          "message": "The function name 'locale_date' is not descriptive enough. It might be better to use a more explicit name like 'format_local_date' or 'format_date_in_locale'.",
+          "suggested_fix": "def format_local_date(date):",
+          "confidence": 0.7
+        },
+        {
+          "line_quote": "    return date.strftime('%-d %B %Y')",
+          "severity": "bug",
+          "message": "The format string '%-d %B %Y' uses a platform-dependent flag for removing leading zeros. This may not work consistently across all platforms (e.g., Windows vs. Unix). A more portable approach would be to use strptime and strftime with explicit formatting.",
+          "suggested_fix": "    return date.strftime('%d %B %Y')",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 9,
+      "ground_truth": "clean",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    t = (karma[0],)\",\n    \"severity\": \"style\",\n    \"message\": \"Tuple creation is redundant; can be written as (karma[0],) but is clearer as (karma[0],) for single-element tuples.\",\n    \"suggested_fix\": \"    t = (karma[0],)\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"    q = (u,karma[0].lower(),)\",\n    \"severity\": \"style\",\n    \"message\": \"Missing space after comma in tuple for readability.\",\n    \"suggested_fix\": \"    q = (u, karma[0].lower(),)\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"    q = (karma[0].lower(),u,)\",\n    \"severity\": \"style\",\n    \"message\": \"Missing space after comma in tuple for readability.\",\n    \"suggested_fix\": \"    q = (karma[0].lower(), u,)\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"    return bot.say(channel, \\\"Karma for %s is now %s\\\" % (karma[0], u))\",\n    \"severity\": \"style\",\n    \"message\": \"String formatting with % is outdated; use f-strings for clarity and modern Python style.\",\n    \"suggested_fix\": \"    return bot.say(channel, f\\\"Karma for {karma[0]} is now {u}\\\")\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"    conn = sqlite3.connect('karma.db')\",\n    \"severity\": \"smell\",\n    \"message\": \"No error handling for database connection; could fail silently if the file is not accessible or if there is a connection error.\",\n    \"suggested_fix\": \"    conn = sqlite3.connect('karma.db')\\n    conn.row_factory = sqlite3.Row\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"    c.execute('select * from karma where word=?', t)\",\n    \"severity\": \"smell\",\n    \"message\": \"No error handling for SQL execution; could fail silently if the query is invalid or if there is a database error.\",\n    \"suggested_fix\": \"    c.execute('",
+      "findings": null,
+      "parse_err": "Unterminated string starting at: line 41 column 22 (char 1704)"
+    },
+    {
+      "index": 10,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    min_max = IRCMessage.objects.aggregate(Min(\\\"message_time\\\"),\\n                                           Max(\\\"message_time\\\"))\",\n    \"severity\": \"smell\",\n    \"message\": \"The variable name 'min_max' is misleading because it stores both the minimum and maximum values. A more descriptive name like 'time_range' would be better.\",\n    \"suggested_fix\": \"    time_range = IRCMessage.objects.aggregate(Min(\\\"message_time\\\"),\\n                                           Max(\\\"message_time\\\"))\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"    if min_max:\",\n    \"severity\": \"bug\",\n    \"message\": \"The 'min_max' dictionary will always have at least two keys ('message_time__min' and 'message_time__max'), even if there are no records. Thus, the 'if min_max' check is always true and is redundant.\",\n    \"suggested_fix\": \"    # The 'min_max' dictionary will never be empty, so this check is redundant\\n    # if min_max:\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"    years = range(min_max[\\\"message_time__max\\\"].year,\\n                      min_max[\\\"message_time__min\\\"].year - 1, -1)\",\n    \"severity\": \"bug\",\n    \"message\": \"The range is constructed with 'max.year' as the start and 'min.year - 1' as the stop, which will produce an empty range if 'max.year' is greater than 'min.year'. This is incorrect logic for generating a descending range of years.\",\n    \"suggested_fix\": \"    years = range(min_max[\\\"message_time__max\\\"].year, min_max[\\\"message_time__min\\\"].year - 1, -1)\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"    years = []\",\n    \"severity\": \"style\",\n    \"message\": \"The 'else' clause is unreachable because 'min_max' will never be empty. This is a code smell and can be removed for clarity.\",\n    \"suggested_fix\": \"    # This 'else' clause is unreachable and can be removed\\n    # else:\\n    #     years = []\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"from gnotty.models import",
+      "findings": null,
+      "parse_err": "Unterminated string starting at: line 31 column 19 (char 1921)"
+    },
+    {
+      "index": 11,
+      "ground_truth": "clean",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    for csv in os.listdir(\\\".\\\"):\",\n    \"severity\": \"smell\",\n    \"message\": \"Using 'csv' as a variable name is confusing because it's also the name of a file format. This can lead to confusion and is not descriptive of the variable's purpose.\",\n    \"suggested_fix\": \"    for filename in os.listdir(\\\".\\\"):\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"        if csv[-4:] != \\\".csv\\\":\\n            continue\",\n    \"severity\": \"style\",\n    \"message\": \"The check for the file extension is not robust. It assumes that all CSV files have exactly 4 characters in the extension, which may not be the case for files with different extensions (e.g., .csv.gz).\",\n    \"suggested_fix\": \"        if not csv.lower().endswith(\\\".csv\\\"):\\n            continue\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"        with open(csv, \\\"r\\\") as h:\\n            lines = h.readlines()\",\n    \"severity\": \"bug\",\n    \"message\": \"The code opens files in the current directory without checking if they are readable or if the file exists. This can raise exceptions if the file is not accessible or does not exist.\",\n    \"suggested_fix\": \"        try:\\n            with open(csv, \\\"r\\\") as h:\\n                lines = h.readlines()\\n        except (IOError, OSError) as e:\\n            print(f\\\"Error reading {csv}: {e}\\\")\\n            continue\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"        with open(csv, \\\"w\\\") as h:\\n            h.write(\\\"\\\".join(lines))\",\n    \"severity\": \"bug\",\n    \"message\": \"Writing back to the file in 'w' mode will overwrite the file, but there is no check for write permissions or if the file is open elsewhere. This can cause data loss or exceptions.\",\n    \"suggested_fix\": \"        try:\\n            with open(csv, \\\"w\\\") as h:\\n                h.write(\\\"\\\".join(lines))\\n        except (IOError, OSError) as e:\\n            print(f\\\"Error writing to {csv}: {e}\\\")\",\n    \"confidence\": 0.85\n  },",
+      "findings": null,
+      "parse_err": "Expecting value: line 29 column 5 (char 1943)"
+    },
+    {
+      "index": 12,
+      "ground_truth": "bug",
+      "raw_output": "[\n    {\n        \"line_quote\": \"        msg = \\\"No supported WebSocket library detected. Please use \\\"pip install 'uvicorn[standard]'\\\", or install 'websockets' or 'wsproto' manually.\\\"  # noqa: E501\",\n        \"severity\": \"style\",\n        \"message\": \"The string contains a mix of double and single quotes, which can be confusing and may require escaping. It's better to use consistent quoting.\",\n        \"suggested_fix\": \"        msg = \\\"No supported WebSocket library detected. Please use 'pip install 'uvicorn[standard]'' or install 'websockets' or 'wsproto' manually.\\\"  # noqa: E501\",\n        \"confidence\": 0.8\n    },\n    {\n        \"line_quote\": \"        msg = \\\"No supported WebSocket library detected. Please use \\\"pip install 'uvicorn[standard]'\\\", or install 'websockets' or 'wsproto' manually.\\\"  # noqa: E501\",\n        \"severity\": \"style\",\n        \"message\": \"The line is excessively long and may be difficult to read. Consider breaking it into multiple lines for better readability.\",\n        \"suggested_fix\": \"        msg = (\\\"No supported WebSocket library detected. Please use \\\"\\n                \\\"pip install 'uvicorn[standard]'\\\" or install 'websockets' or 'wsproto' manually.\\\")  # noqa: E501\",\n        \"confidence\": 0.7\n    }\n]",
+      "findings": [
+        {
+          "line_quote": "        msg = \"No supported WebSocket library detected. Please use \"pip install 'uvicorn[standard]'\", or install 'websockets' or 'wsproto' manually.\"  # noqa: E501",
+          "severity": "style",
+          "message": "The string contains a mix of double and single quotes, which can be confusing and may require escaping. It's better to use consistent quoting.",
+          "suggested_fix": "        msg = \"No supported WebSocket library detected. Please use 'pip install 'uvicorn[standard]'' or install 'websockets' or 'wsproto' manually.\"  # noqa: E501",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "        msg = \"No supported WebSocket library detected. Please use \"pip install 'uvicorn[standard]'\", or install 'websockets' or 'wsproto' manually.\"  # noqa: E501",
+          "severity": "style",
+          "message": "The line is excessively long and may be difficult to read. Consider breaking it into multiple lines for better readability.",
+          "suggested_fix": "        msg = (\"No supported WebSocket library detected. Please use \"\n                \"pip install 'uvicorn[standard]'\" or install 'websockets' or 'wsproto' manually.\")  # noqa: E501",
+          "confidence": 0.7
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 13,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    subparser.add_argument(\\\"-p\\\", \\\"--project\\\", required = True, help=\\\"Specify which project to be removed\\\")\",\n    \"severity\": \"style\",\n    \"message\": \"The parameter 'required' is assigned with a space after the equals sign. PEP8 recommends using '=' without a space.\",\n    \"suggested_fix\": \"    subparser.add_argument(\\\"-p\\\", \\\"--project\\\", required=True, help=\\\"Specify which project to be removed\\\")\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"    subparser.add_argument(\\n        \\\"-t\\\", \\\"--tool\\\", help=\\\"Clean project files\\\")\",\n    \"severity\": \"style\",\n    \"message\": \"The argument '-t' and '--tool' is added but no 'required' flag or default is specified, and the help message is vague. It would be better to clarify the purpose of this argument.\",\n    \"suggested_fix\": \"    subparser.add_argument(\\n        \\\"-t\\\", \\\"--tool\\\", required=True, help=\\\"Specify the tool to use for cleaning project files\\\")\",\n    \"confidence\": 0.8\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "    subparser.add_argument(\"-p\", \"--project\", required = True, help=\"Specify which project to be removed\")",
+          "severity": "style",
+          "message": "The parameter 'required' is assigned with a space after the equals sign. PEP8 recommends using '=' without a space.",
+          "suggested_fix": "    subparser.add_argument(\"-p\", \"--project\", required=True, help=\"Specify which project to be removed\")",
+          "confidence": 0.9
+        },
+        {
+          "line_quote": "    subparser.add_argument(\n        \"-t\", \"--tool\", help=\"Clean project files\")",
+          "severity": "style",
+          "message": "The argument '-t' and '--tool' is added but no 'required' flag or default is specified, and the help message is vague. It would be better to clarify the purpose of this argument.",
+          "suggested_fix": "    subparser.add_argument(\n        \"-t\", \"--tool\", required=True, help=\"Specify the tool to use for cleaning project files\")",
+          "confidence": 0.8
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 14,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    net = Net()\",\n    \"severity\": \"bug\",\n    \"message\": \"The function 'get_kernel' references 'Net()', but 'Net' is not defined or imported in the current scope.\",\n    \"suggested_fix\": \"    net = Net4Both()  # Assuming 'Net4Both' is the intended class, or import/define 'Net' if it's meant to be used.\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"from ..helpers_torch import Net4Both\",\n    \"severity\": \"style\",\n    \"message\": \"Relative imports (e.g., '..helpers_torch') are generally discouraged in top-level modules. Consider using absolute imports or restructuring the project for clarity.\",\n    \"suggested_fix\": \"from helpers_torch import Net4Both  # Assuming 'helpers_torch' is in the same package root.\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"def get_kernel(params, unparsed_args=None):\",\n    \"severity\": \"style\",\n    \"message\": \"The parameter 'unparsed_args' is not used in the function. Consider removing it or documenting its purpose if it's intentional.\",\n    \"suggested_fix\": \"def get_kernel(params):\",\n    \"confidence\": 0.7\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "    net = Net()",
+          "severity": "bug",
+          "message": "The function 'get_kernel' references 'Net()', but 'Net' is not defined or imported in the current scope.",
+          "suggested_fix": "    net = Net4Both()  # Assuming 'Net4Both' is the intended class, or import/define 'Net' if it's meant to be used.",
+          "confidence": 0.9
+        },
+        {
+          "line_quote": "from ..helpers_torch import Net4Both",
+          "severity": "style",
+          "message": "Relative imports (e.g., '..helpers_torch') are generally discouraged in top-level modules. Consider using absolute imports or restructuring the project for clarity.",
+          "suggested_fix": "from helpers_torch import Net4Both  # Assuming 'helpers_torch' is in the same package root.",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "def get_kernel(params, unparsed_args=None):",
+          "severity": "style",
+          "message": "The parameter 'unparsed_args' is not used in the function. Consider removing it or documenting its purpose if it's intentional.",
+          "suggested_fix": "def get_kernel(params):",
+          "confidence": 0.7
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 15,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    raise HTTPNotFound(detail=_('No %s matches the given query.') % model.__name__)\",\n    \"severity\": \"style\",\n    \"message\": \"String formatting with % is used, but it's more Pythonic and readable to use the .format() method or f-strings in modern Python.\",\n    \"suggested_fix\": \"    raise HTTPNotFound(detail=_('No {model_name} matches the given query.').format(model_name=model.__name__))\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"def get_object_or_404(session, model, **kw):\",\n    \"severity\": \"smell\",\n    \"message\": \"The function name `get_object_or_404` is similar to Django's `get_object_or_404`, which may cause confusion. Consider renaming it to something more specific to the project or context.\",\n    \"suggested_fix\": \"def get_model_or_404(session, model, **kw):\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"    obj = session.query(model).filter_by(**kw).first()\",\n    \"severity\": \"smell\",\n    \"message\": \"Using `filter_by(**kw)` can be error-prone if `**kw` contains keys that are not valid column names. Consider using `filter` with explicit conditions for better clarity and safety.\",\n    \"suggested_fix\": \"    obj = session.query(model).filter(**kw).first()\",\n    \"confidence\": 0.7\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "    raise HTTPNotFound(detail=_('No %s matches the given query.') % model.__name__)",
+          "severity": "style",
+          "message": "String formatting with % is used, but it's more Pythonic and readable to use the .format() method or f-strings in modern Python.",
+          "suggested_fix": "    raise HTTPNotFound(detail=_('No {model_name} matches the given query.').format(model_name=model.__name__))",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "def get_object_or_404(session, model, **kw):",
+          "severity": "smell",
+          "message": "The function name `get_object_or_404` is similar to Django's `get_object_or_404`, which may cause confusion. Consider renaming it to something more specific to the project or context.",
+          "suggested_fix": "def get_model_or_404(session, model, **kw):",
+          "confidence": 0.7
+        },
+        {
+          "line_quote": "    obj = session.query(model).filter_by(**kw).first()",
+          "severity": "smell",
+          "message": "Using `filter_by(**kw)` can be error-prone if `**kw` contains keys that are not valid column names. Consider using `filter` with explicit conditions for better clarity and safety.",
+          "suggested_fix": "    obj = session.query(model).filter(**kw).first()",
+          "confidence": 0.7
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 16,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"def maybe_send_to_registration(\",\n    \"severity\": \"style\",\n    \"message\": \"Function parameters are not aligned vertically, which can reduce readability.\",\n    \"suggested_fix\": \"def maybe_send_to_registration(\\n    request: HttpRequest,\\n    email: str,\\n    full_name: str = \\\"\\\",\\n    mobile_flow_otp: Optional[str] = None,\\n    desktop_flow_otp: Optional[str] = None,\\n    is_signup: bool = False,\\n    password_required: bool = True,\\n    multiuse_object_key: str = \\\"\\\",\\n    full_name_validated: bool = False,\\n) -> HttpResponse:\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"assert not (mobile_flow_otp and desktop_flow_otp)\",\n    \"severity\": \"style\",\n    \"message\": \"The assert statement is not wrapped in a comment or docstring for clarity, which may be confusing for readers.\",\n    \"suggested_fix\": \"# Ensure only one OTP is provided at a time\\nassert not (mobile_flow_otp and desktop_flow_otp)\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"multiuse_obj: Optional[MultiuseInvite] = None\",\n    \"severity\": \"style\",\n    \"message\": \"The variable name `multiuse_obj` is not descriptive enough. Consider using a more meaningful name like `multiuse_invite`.\",\n    \"suggested_fix\": \"multiuse_invite: Optional[MultiuseInvite] = None\",\n    \"confidence\": 0.8\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "def maybe_send_to_registration(",
+          "severity": "style",
+          "message": "Function parameters are not aligned vertically, which can reduce readability.",
+          "suggested_fix": "def maybe_send_to_registration(\n    request: HttpRequest,\n    email: str,\n    full_name: str = \"\",\n    mobile_flow_otp: Optional[str] = None,\n    desktop_flow_otp: Optional[str] = None,\n    is_signup: bool = False,\n    password_required: bool = True,\n    multiuse_object_key: str = \"\",\n    full_name_validated: bool = False,\n) -> HttpResponse:",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "assert not (mobile_flow_otp and desktop_flow_otp)",
+          "severity": "style",
+          "message": "The assert statement is not wrapped in a comment or docstring for clarity, which may be confusing for readers.",
+          "suggested_fix": "# Ensure only one OTP is provided at a time\nassert not (mobile_flow_otp and desktop_flow_otp)",
+          "confidence": 0.7
+        },
+        {
+          "line_quote": "multiuse_obj: Optional[MultiuseInvite] = None",
+          "severity": "style",
+          "message": "The variable name `multiuse_obj` is not descriptive enough. Consider using a more meaningful name like `multiuse_invite`.",
+          "suggested_fix": "multiuse_invite: Optional[MultiuseInvite] = None",
+          "confidence": 0.8
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 17,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"        from django.conf import settings\",\n    \"severity\": \"style\",\n    \"message\": \"Import statements should be at the top of the module, not inside a function.\",\n    \"suggested_fix\": \"Move 'from django.conf import settings' to the top of the module.\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"        from django.db.models import get_app, get_apps\",\n    \"severity\": \"style\",\n    \"message\": \"Import statements should be at the top of the module, not inside a function.\",\n    \"suggested_fix\": \"Move 'from django.db.models import get_app, get_apps' to the top of the module.\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"        test_path = settings.TEST_RUNNER.split('.')\",\n    \"severity\": \"bug\",\n    \"message\": \"Using 'split' on a string may not be reliable if the TEST_RUNNER contains dots in unexpected ways (e.g., in module names).\",\n    \"suggested_fix\": \"Consider using a more robust method to extract the module and class name, such as using importlib or inspect.\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"        test_module = __import__(test_module_name, {}, {}, test_path[-1])\",\n    \"severity\": \"bug\",\n    \"message\": \"The use of __import__ is discouraged in modern Python. It's error-prone and harder to read. Use importlib.import_module instead.\",\n    \"suggested_fix\": \"from importlib import import_module\\n\\ntest_module = import_module(test_module_name)\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"        test_runner = getattr(test_module, test_path[-1])\",\n    \"severity\": \"style\",\n    \"message\": \"This line is hard to read and understand at a glance. Consider adding a comment or breaking it into smaller steps.\",\n    \"suggested_fix\": \"test_runner_class_name = test_path[-1]\\ntest_runner = getattr(test_module, test_runner_class_name)\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"        if failures:\\n            sys.exit(failures)\",\n    \"severity\": \"style\",\n    \"message\": \"The 'sys.exit' call should be guarded with a check for '",
+      "findings": null,
+      "parse_err": "Unterminated string starting at: line 40 column 16 (char 1952)"
+    },
+    {
+      "index": 18,
+      "ground_truth": "clean",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    last_error = \\\"{0} {1}\\\".format(sys.last_type, sys.last_value)\",\n    \"severity\": \"bug\",\n    \"message\": \"Accessing sys.last_type and sys.last_value without checking if an exception has occurred may raise an AttributeError.\",\n    \"suggested_fix\": \"    try:\\n        last_error = \\\"{0} {1}\\\".format(sys.last_type, sys.last_value)\\n    except AttributeError:\\n        last_error = \\\"No error details available.\\\"\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"    error_query = urllib.urlencode({\\\"q\\\": \\\"[python] \\\" + last_error})\",\n    \"severity\": \"smell\",\n    \"message\": \"Using urllib.urlencode is deprecated in Python 3. Use urllib.parse.urlencode instead.\",\n    \"suggested_fix\": \"    error_query = urllib.parse.urlencode({\\\"q\\\": \\\"[python] \\\" + last_error})\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"    search_url = \\\"http://stackoverflow.com/search?q=\\\" + error_query\",\n    \"severity\": \"style\",\n    \"message\": \"String concatenation is less readable and less efficient than using formatted strings.\",\n    \"suggested_fix\": \"    search_url = \\\"http://stackoverflow.com/search?q={}\\\".format(error_query)\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"    webbrowser.open(search_url)\",\n    \"severity\": \"style\",\n    \"message\": \"The function does not handle cases where the web browser fails to open the URL.\",\n    \"suggested_fix\": \"    webbrowser.open(search_url)\\n    # Consider adding a try-except block for robustness\",\n    \"confidence\": 0.7\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "    last_error = \"{0} {1}\".format(sys.last_type, sys.last_value)",
+          "severity": "bug",
+          "message": "Accessing sys.last_type and sys.last_value without checking if an exception has occurred may raise an AttributeError.",
+          "suggested_fix": "    try:\n        last_error = \"{0} {1}\".format(sys.last_type, sys.last_value)\n    except AttributeError:\n        last_error = \"No error details available.\"",
+          "confidence": 0.9
+        },
+        {
+          "line_quote": "    error_query = urllib.urlencode({\"q\": \"[python] \" + last_error})",
+          "severity": "smell",
+          "message": "Using urllib.urlencode is deprecated in Python 3. Use urllib.parse.urlencode instead.",
+          "suggested_fix": "    error_query = urllib.parse.urlencode({\"q\": \"[python] \" + last_error})",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "    search_url = \"http://stackoverflow.com/search?q=\" + error_query",
+          "severity": "style",
+          "message": "String concatenation is less readable and less efficient than using formatted strings.",
+          "suggested_fix": "    search_url = \"http://stackoverflow.com/search?q={}\".format(error_query)",
+          "confidence": 0.7
+        },
+        {
+          "line_quote": "    webbrowser.open(search_url)",
+          "severity": "style",
+          "message": "The function does not handle cases where the web browser fails to open the URL.",
+          "suggested_fix": "    webbrowser.open(search_url)\n    # Consider adding a try-except block for robustness",
+          "confidence": 0.7
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 19,
+      "ground_truth": "clean",
+      "raw_output": "[\n  {\n    \"line_quote\": \"    if apps:\",\n    \"severity\": \"bug\",\n    \"message\": \"The variable 'apps' is not defined in the current scope. This will cause a NameError.\",\n    \"suggested_fix\": \"    if hasattr(apps, '__len__') and len(apps) > 0:\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"    if apps:\",\n    \"severity\": \"style\",\n    \"message\": \"The use of a bare 'apps' variable is unclear. It would be better to use a more descriptive variable name or check for a specific condition.\",\n    \"suggested_fix\": \"    if apps_registry:\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"        return get_app(app_label)\",\n    \"severity\": \"style\",\n    \"message\": \"The function calls itself recursively, which may not be intended. This could lead to infinite recursion if not handled carefully.\",\n    \"suggested_fix\": \"        return apps.get_app(app_label)\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"        return get_app(app_label, emptyOK)\",\n    \"severity\": \"style\",\n    \"message\": \"The function calls itself recursively again, which may not be intended. This could lead to infinite recursion if not handled carefully.\",\n    \"suggested_fix\": \"        return apps.get_app(app_label, emptyOK)\",\n    \"confidence\": 0.7\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "    if apps:",
+          "severity": "bug",
+          "message": "The variable 'apps' is not defined in the current scope. This will cause a NameError.",
+          "suggested_fix": "    if hasattr(apps, '__len__') and len(apps) > 0:",
+          "confidence": 0.9
+        },
+        {
+          "line_quote": "    if apps:",
+          "severity": "style",
+          "message": "The use of a bare 'apps' variable is unclear. It would be better to use a more descriptive variable name or check for a specific condition.",
+          "suggested_fix": "    if apps_registry:",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "        return get_app(app_label)",
+          "severity": "style",
+          "message": "The function calls itself recursively, which may not be intended. This could lead to infinite recursion if not handled carefully.",
+          "suggested_fix": "        return apps.get_app(app_label)",
+          "confidence": 0.7
+        },
+        {
+          "line_quote": "        return get_app(app_label, emptyOK)",
+          "severity": "style",
+          "message": "The function calls itself recursively again, which may not be intended. This could lead to infinite recursion if not handled carefully.",
+          "suggested_fix": "        return apps.get_app(app_label, emptyOK)",
+          "confidence": 0.7
+        }
+      ],
+      "parse_err": null
+    },
+    {
+      "index": 20,
+      "ground_truth": "bug",
+      "raw_output": "[\n  {\n    \"line_quote\": \"from flask.ext.sqlalchemy import SQLAlchemy\",\n    \"severity\": \"style\",\n    \"message\": \"The 'flask.ext' module is deprecated. Use 'flask_sqlalchemy' instead.\",\n    \"suggested_fix\": \"from flask_sqlalchemy import SQLAlchemy\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"app = PWMApp(__name__)\",\n    \"severity\": \"bug\",\n    \"message\": \"PWMApp is not defined. It seems like a typo or missing class definition. Did you mean 'Flask'?\",\n    \"suggested_fix\": \"app = Flask(__name__)\",\n    \"confidence\": 0.8\n  },\n  {\n    \"line_quote\": \"_logger.debug('Loading config from %s', config_path)\",\n    \"severity\": \"bug\",\n    \"message\": \"The variable '_logger' is not defined. It should be 'getLogger(__name__)' or similar.\",\n    \"suggested_fix\": \"logger.debug('Loading config from %s', config_path)\",\n    \"confidence\": 0.9\n  },\n  {\n    \"line_quote\": \"app.config.from_envvar('PWM_SERVER_CONFIG_FILE')\",\n    \"severity\": \"style\",\n    \"message\": \"The use of 'from_envvar' may be less readable. Consider using 'from_mapping' or 'from_pyfile' with a default.\",\n    \"suggested_fix\": \"app.config.from_envvar('PWM_SERVER_CONFIG_FILE', silent=True)\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"from . import views\",\n    \"severity\": \"style\",\n    \"message\": \"Relative imports should be used with care. Ensure that this file is part of a package and that the import is valid in the context of the module structure.\",\n    \"suggested_fix\": \"from . import views\",\n    \"confidence\": 0.7\n  },\n  {\n    \"line_quote\": \"db.init_app(app)\",\n    \"severity\": \"bug\",\n    \"message\": \"The 'db' variable is not defined. It should be initialized as an instance of SQLAlchemy before being used.\",\n    \"suggested_fix\": \"db = SQLAlchemy(app)\\n\\ndb.init_app(app)\",\n    \"confidence\": 0.9\n  }\n]",
+      "findings": [
+        {
+          "line_quote": "from flask.ext.sqlalchemy import SQLAlchemy",
+          "severity": "style",
+          "message": "The 'flask.ext' module is deprecated. Use 'flask_sqlalchemy' instead.",
+          "suggested_fix": "from flask_sqlalchemy import SQLAlchemy",
+          "confidence": 0.9
+        },
+        {
+          "line_quote": "app = PWMApp(__name__)",
+          "severity": "bug",
+          "message": "PWMApp is not defined. It seems like a typo or missing class definition. Did you mean 'Flask'?",
+          "suggested_fix": "app = Flask(__name__)",
+          "confidence": 0.8
+        },
+        {
+          "line_quote": "_logger.debug('Loading config from %s', config_path)",
+          "severity": "bug",
+          "message": "The variable '_logger' is not defined. It should be 'getLogger(__name__)' or similar.",
+          "suggested_fix": "logger.debug('Loading config from %s', config_path)",
+          "confidence": 0.9
+        },
+        {
+          "line_quote": "app.config.from_envvar('PWM_SERVER_CONFIG_FILE')",
+          "severity": "style",
+          "message": "The use of 'from_envvar' may be less readable. Consider using 'from_mapping' or 'from_pyfile' with a default.",
+          "suggested_fix": "app.config.from_envvar('PWM_SERVER_CONFIG_FILE', silent=True)",
+          "confidence": 0.7
+        },
+        {
+          "line_quote": "from . import views",
+          "severity": "style",
+          "message": "Relative imports should be used with care. Ensure that this file is part of a package and that the import is valid in the context of the module structure.",
+          "suggested_fix": "from . import views",
+          "confidence": 0.7
+        },
+        {
+          "line_quote": "db.init_app(app)",
+          "severity": "bug",
+          "message": "The 'db' variable is not defined. It should be initialized as an instance of SQLAlchemy before being used.",
+          "suggested_fix": "db = SQLAlchemy(app)\n\ndb.init_app(app)",
+          "confidence": 0.9
+        }
+      ],
+      "parse_err": null
+    }
+  ],
+  "summary": [
+    {
+      "model": "FINE-TUNED",
+      "json_valid": 18,
+      "true_silence": 5,
+      "false_positives": 0,
+      "caught_bugs": 13,
+      "missed_bugs": 0
+    },
+    {
+      "model": "BASELINE",
+      "json_valid": 12,
+      "true_silence": 0,
+      "false_positives": 2,
+      "caught_bugs": 10,
+      "missed_bugs": 0
+    }
+  ]
+}
